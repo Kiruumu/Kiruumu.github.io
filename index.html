@@ -10,7 +10,9 @@
   <meta property="og:description" content="Clean, responsive websites with modern design. Based in Ukraine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080808'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%233d8ef0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#080808">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,8 +26,8 @@
       
       <!-- Two-Flag Language Toggle -->
       <div class="lang-switch" role="group" aria-label="Language selection">
-        <button class="flag-btn active" onclick="setLanguage('en')" aria-label="English">🇬🇧</button>
-        <button class="flag-btn" onclick="setLanguage('ua')" aria-label="Ukrainian">🇺🇦</button>
+        <button class="flag-btn active" data-lang="en" onclick="setLanguage('en')" aria-label="English" aria-pressed="true">EN</button>
+        <button class="flag-btn" data-lang="ua" onclick="setLanguage('ua')" aria-label="Українська" aria-pressed="false">UA</button>
       </div>
 
     </div>
@@ -71,6 +73,8 @@
       <div id="project-list" class="fade-in"></div>
     </main>
   </div>
+
+  <footer>© <span id="year">2026</span> Max Slevin</footer>
 
   <script src="script.js"></script>
 </body>

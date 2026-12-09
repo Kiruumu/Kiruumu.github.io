@@ -9,7 +9,7 @@
   --surface: #141414;
   --border: #1f1f1f;
   --text: #efefef;
-  --muted: #666;
+  --muted: #8c8c8c;
   --accent: #3d8ef0;
   --accent2: #6aadff;
   --glow: rgba(61, 142, 240, 0.45);
@@ -22,6 +22,14 @@ html, body {
   font-family: 'Outfit', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+}
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 ::selection { background: var(--accent); color: #fff; }
@@ -112,8 +120,11 @@ nav {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 0.9rem;
-  padding: 0.2rem 0.4rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  padding: 0.25rem 0.55rem;
   border-radius: 12px;
   opacity: 0.4;
   transition: opacity 0.2s, background 0.2s, transform 0.2s;
@@ -312,6 +323,45 @@ h1 em {
 .contact-row a:hover,
 .contact-row a:focus-visible {
   border-bottom-color: var(--accent);
+}
+
+.project-detail-grid.no-img {
+  grid-template-columns: 1fr;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.project-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.project-links a:hover {
+  border-bottom-color: var(--accent);
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  width: min(720px - 3rem, 100% - 2.4rem);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--border);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

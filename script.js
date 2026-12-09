@@ -15,6 +15,14 @@ const translations = {
     roles: ["Front-End Dev", "Back-End Dev", "Web Developer"],
     projects: [
       {
+        title: 'KyivGlaz',
+        year: '2026',
+        tags: ['Python', 'asyncio', 'SQLite', 'Telegram API'],
+        summary: 'Live air-raid alert and news bot for a Kyiv Telegram channel.',
+        description: 'A real, running Telegram bot that posts air-raid alerts for Kyiv within seconds, using official sources. Each alert is a single message that updates live as threats change, instead of a flood of posts. It also publishes local news with duplicate stories filtered out. Built with async Python and SQLite, it runs 24/7 as a service on a home Linux server.',
+        links: [{ label: 'Telegram channel', url: 'https://t.me/kievskiyglas' }]
+      },
+      {
         title: 'APEX',
         year: '2026',
         tags: ['HTML', 'CSS', 'JS'],
@@ -52,6 +60,14 @@ const translations = {
     roles: ["Front-End розробник", "Back-End розробник", "Веб-розробник"],
     projects: [
       {
+        title: 'KyivGlaz',
+        year: '2026',
+        tags: ['Python', 'asyncio', 'SQLite', 'Telegram API'],
+        summary: 'Бот повітряних тривог і новин для київського Telegram-каналу.',
+        description: 'Справжній робочий Telegram-бот, який за лічені секунди публікує повітряні тривоги для Києва з офіційних джерел. Кожна тривога — це одне повідомлення, яке оновлюється в реальному часі, а не потік окремих постів. Також бот публікує місцеві новини та відсіює дублікати. Написаний на асинхронному Python із SQLite, працює цілодобово як сервіс на домашньому Linux-сервері.',
+        links: [{ label: 'Telegram-канал', url: 'https://t.me/kievskiyglas' }]
+      },
+      {
         title: 'APEX',
         year: '2026',
         tags: ['HTML', 'CSS', 'JS'],
@@ -83,6 +99,7 @@ function setLanguage(lang) {
   currentLang = lang;
   const dict = translations[lang];
   document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+  try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -91,9 +108,10 @@ function setLanguage(lang) {
     }
   });
 
-  // Update Flag Active State
   document.querySelectorAll('.flag-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('aria-label').toLowerCase().includes(lang === 'ua' ? 'ukrainian' : 'english'));
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active);
   });
 
   buildProjects();
@@ -111,7 +129,7 @@ function buildProjects() {
     const item = document.createElement('div');
     item.className = 'project-item fade-in';
     item.innerHTML =
-      '<button class="project-header" onclick="toggleProject(' + i + ')">' +
+      '<button class="project-header" onclick="toggleProject(' + i + ')" aria-expanded="false">' +
         '<div>' +
           '<div class="project-meta">' +
             '<span class="project-title">' + p.title + '</span>' +
@@ -126,9 +144,18 @@ function buildProjects() {
       '</button>' +
       '<div class="project-detail">' +
         '<div class="project-detail-inner">' +
-          '<div class="project-detail-grid">' +
-            '<img src="' + p.image + '" width="' + p.imgW + '" height="' + p.imgH + '" alt="' + p.title + '" loading="lazy">' +
-            '<p>' + p.description + '</p>' +
+          '<div class="project-detail-grid' + (p.image ? '' : ' no-img') + '">' +
+            (p.image
+              ? '<img src="' + p.image + '" width="' + p.imgW + '" height="' + p.imgH + '" alt="' + p.title + '" loading="lazy">'
+              : '') +
+            '<div>' +
+              '<p>' + p.description + '</p>' +
+              (p.links && p.links.length
+                ? '<div class="project-links">' + p.links.map(function (l) {
+                    return '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + ' ↗</a>';
+                  }).join('') + '</div>'
+                : '') +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -161,24 +188,40 @@ function restartTyping() {
 }
 
 function toggleProject(i) {
-  document.querySelectorAll('.project-item')[i].classList.toggle('open');
+  const item = document.querySelectorAll('.project-item')[i];
+  const open = item.classList.toggle('open');
+  item.querySelector('.project-header').setAttribute('aria-expanded', open);
 }
 
-function showPage(name) {
+const PAGES = ['home', 'projects'];
+
+// Pages are addressable as #home / #projects, so links can be shared
+// and the browser's back button works.
+function showPage(name, fromHistory) {
+  if (!PAGES.includes(name)) name = 'home';
   document.querySelectorAll('.page').forEach(function (p) {
     p.classList.toggle('active', p.id === 'page-' + name);
   });
   document.querySelectorAll('.nav-link').forEach(function (b) {
-    b.classList.toggle('active', b.dataset.page === name);
+    const active = b.dataset.page === name;
+    b.classList.toggle('active', active);
+    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!fromHistory && location.hash !== '#' + name) {
+    history.pushState(null, '', name === 'home' ? location.pathname : '#' + name);
+  }
+  window.scrollTo({ top: 0, behavior: fromHistory ? 'auto' : 'smooth' });
 }
+
+window.addEventListener('popstate', function () {
+  showPage(location.hash.slice(1) || 'home', true);
+});
 
 (function () {
   var container = document.getElementById('stars');
-  if (!container) return;
+  if (!container || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  for (var i = 0; i < 120; i++) {
+  for (var i = 0; i < 70; i++) {
     var s = document.createElement('div');
     s.className = 'star';
     var size = Math.random() * 2.5 + 0.5;
@@ -191,5 +234,13 @@ function showPage(name) {
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-  setLanguage('en');
+  let lang = 'en';
+  try { lang = localStorage.getItem('lang') || ''; } catch (e) { lang = ''; }
+  if (!translations[lang]) {
+    lang = (navigator.language || '').toLowerCase().startsWith('uk') ? 'ua' : 'en';
+  }
+  setLanguage(lang);
+  showPage(location.hash.slice(1) || 'home', true);
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 });
