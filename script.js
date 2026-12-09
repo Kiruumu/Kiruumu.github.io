@@ -7,6 +7,7 @@ const translations = {
     bio1: "I’m a web developer based in Ukraine with 4 years of experience in web development. I value clean code, thoughtful design, and attention to detail, with a focus on creating websites that look good and work smoothly across different devices.",
     bio2: "I believe good development is about finding the right balance between simplicity, functionality, and design. I’m always looking to refine my skills, explore new technologies, and keep up with modern web development practices.",
     techLabel: "Technologies",
+    contactLabel: "Contact",
     btnView: "View Projects →",
     projEyebrow: "Selected Work",
     projTitle: "Projects",
@@ -19,7 +20,9 @@ const translations = {
         tags: ['HTML', 'CSS', 'JS'],
         summary: 'High-impact web design for a fictional luxury car brand.',
         description: 'A personal portfolio project showcasing modern, high-impact web design for the automotive industry. Not tied to a real client - created to explore bold typography, dark UI aesthetics, and dynamic product presentation for a fictional luxury car brand called APEX. The concept includes a striking hero section, a vehicle collection showcase, and a performance-focused stats section highlighting specs and brand credibility. The focus is on strong visual hierarchy, contrast-driven design, and a premium feel suited to the automotive and performance niche.',
-        image: './car.webp'
+        image: './car.webp',
+        imgW: 1499,
+        imgH: 816
       },
       {
         title: 'Tacoza',
@@ -27,7 +30,9 @@ const translations = {
         tags: ['Flask', 'HTML', 'CSS', 'JS'],
         summary: 'Responsive small-business website and brand copywriting.',
         description: "A responsive, small-business website project focused on brand copywriting and content strategy for a vibrant Mexican restaurant concept. The aim was to capture the essence of the restaurant's delicious food and inviting atmosphere in a way that stirs up cravings and establishes the brand as genuine, unforgettable, and reliable. This involved crafting the homepage narrative, writing enticing menu descriptions, and organizing the page flow to smoothly lead visitors. The tech stack includes a Flask backend with HTML, CSS, and JS.",
-        image: './tacoza.webp'
+        image: './tacoza.webp',
+        imgW: 600,
+        imgH: 1013
       }
     ]
   },
@@ -39,6 +44,7 @@ const translations = {
     bio1: "Я веб-розробник з України з 4-річним досвідом у веб-розробці. Я ціную чистий код, продуманий дизайн та увагу до деталей, зосереджуючись на створенні веб-сайтів, які гарно виглядають і працюють безперебійно на різних пристроях.",
     bio2: "Я вважаю, що гарна розробка — це пошук правильного балансу між простотою, функціональністю та дизайном. Я завжди прагну вдосконалювати свої навички, досліджувати нові технології та йти в ногу з сучасними практиками веб-розробки.",
     techLabel: "Технології",
+    contactLabel: "Контакти",
     btnView: "Переглянути проєкти →",
     projEyebrow: "Вибрані роботи",
     projTitle: "Проєкти",
@@ -51,7 +57,9 @@ const translations = {
         tags: ['HTML', 'CSS', 'JS'],
         summary: 'Високоефективний веб-дизайн для вигаданого бренду розкішних автомобілів.',
         description: 'Особистий портфоліо-проєкт, що демонструє сучасний, високоефективний веб-дизайн для автомобільної індустрії. Не прив’язаний до реального клієнта — створений для дослідження сміливої типографіки, темної естетики UI та динамічної презентації продукту для вигаданого бренду розкішних автомобілів під назвою APEX. Концепція включає яскраву головну секцію, вітрину колекції автомобілів та секцію статистики, орієнтовану на продуктивність, що підкреслює характеристики та авторитет бренду. Акцент зроблено на сильній візуальній ієрархії, контрастному дизайні та преміальному відчутті, що підходить для автомобільної та спортивної ніші.',
-        image: './car.webp'
+        image: './car.webp',
+        imgW: 1499,
+        imgH: 816
       },
       {
         title: 'Tacoza',
@@ -59,7 +67,9 @@ const translations = {
         tags: ['Flask', 'HTML', 'CSS', 'JS'],
         summary: 'Адаптивний веб-сайт для малого бізнесу та копірайтинг бренду.',
         description: "Адаптивний проєкт веб-сайту для малого бізнесу, зосереджений на копірайтингу бренду та контент-стратегії для яскравої концепції мексиканського ресторану. Мета полягала в тому, щоб передати суть смачної їжі ресторану та запрошуючої атмосфери так, щоб це викликало апетит і утверджувало бренд як справжній, незабутній та надійний. Це включало створення наративу головної сторінки, написання привабливих описів меню та організацію потоку сторінки, щоб плавно вести відвідувачів. Технологічний стек включає бекенд на Flask з HTML, CSS та JS.",
-        image: './tacoza.webp'
+        image: './tacoza.webp',
+        imgW: 600,
+        imgH: 1013
       }
     ]
   }
@@ -72,6 +82,7 @@ let ri = 0, ci = 0, del = false;
 function setLanguage(lang) {
   currentLang = lang;
   const dict = translations[lang];
+  document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -116,7 +127,7 @@ function buildProjects() {
       '<div class="project-detail">' +
         '<div class="project-detail-inner">' +
           '<div class="project-detail-grid">' +
-            '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy">' +
+            '<img src="' + p.image + '" width="' + p.imgW + '" height="' + p.imgH + '" alt="' + p.title + '" loading="lazy">' +
             '<p>' + p.description + '</p>' +
           '</div>' +
         '</div>' +
